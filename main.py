@@ -626,7 +626,8 @@ if __name__ == "__main__":
             for index_specific_model in range(len(models_tracker[tracked_model])):
                 specific_model = models_tracker[tracked_model][index_specific_model]
 
-                print(f"\nError-analysis for model {tracked_model}.")
+
+                print(f"\nAnalysis for model {tracked_model}.")
 
                 model: nn.Module = load_best_model(specific_model, tracked_model, device)
                 tokenizer_rules = specific_model[6]["to_lower_and_regex_substitution_rules"]
@@ -691,6 +692,20 @@ if __name__ == "__main__":
 
                 print(f"Saved rendered learning curve plot to file: {saved_at}.")
 
+
+        for entry in model_final_metrics:
+            model_name = entry["model"]
+            identifier = entry["identifier"]
+            test_acc = entry["test_accuracy"]
+            test_prec = entry["test_precision"]
+            test_rec = entry["test_recall"]
+            test_f1 = entry["test_f1"]
+
+            print(f"\nModel: {model_name} (instance {identifier})")
+            print(f"  Test Accuracy : {test_acc:.4f}")
+            print(f"  Test Precision: {test_prec:.4f}")
+            print(f"  Test Recall   : {test_rec:.4f}")
+            print(f"  Test F1-score : {test_f1:.4f}")
 
 
     def main():
